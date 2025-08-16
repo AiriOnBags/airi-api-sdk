@@ -25,8 +25,8 @@ A comprehensive Python client library and documentation for interacting with the
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/yourusername/airi-api-client.git
-cd airi-api-client
+git clone https://github.com/AiriOnBags/airi-api-sdk.git
+cd airi-api-sdk
 ```
 
 2. Install required dependencies:
@@ -34,10 +34,13 @@ cd airi-api-client
 pip install -r requirements.txt
 ```
 
-3. Configure the API endpoint (default is http://localhost:3017):
+3. Configure the API endpoint (default is https://api.airionbags.xyz):
 ```python
 from api_client.airi_api_client import AiriAPIClient
-client = AiriAPIClient("http://your-server-address:port")
+# Use default API endpoint
+client = AiriAPIClient()
+# Or specify custom endpoint
+client = AiriAPIClient("https://api.airionbags.xyz")
 ```
 
 ## Quick Start
@@ -45,8 +48,8 @@ client = AiriAPIClient("http://your-server-address:port")
 ```python
 from api_client.airi_api_client import AiriAPIClient
 
-# Initialize client
-client = AiriAPIClient("http://localhost:3017")
+# Initialize client with default API endpoint
+client = AiriAPIClient()  # Uses https://api.airionbags.xyz
 
 # Get dashboard statistics
 stats = client.get_stats()
@@ -146,7 +149,7 @@ for period in ['24h', '7d', '30d']:
 ## Project Structure
 
 ```
-Github/
+airi-api-sdk/
 ├── README.md                 # This file
 ├── requirements.txt          # Python dependencies
 ├── api_client/
@@ -175,11 +178,11 @@ python-dateutil>=2.8.0
 ```python
 from api_client.airi_api_client import AiriAPIClient
 
-# Default connection to localhost
-client = AiriAPIClient()
+# Default connection to official API
+client = AiriAPIClient()  # Uses https://api.airionbags.xyz
 
-# Custom server address
-client = AiriAPIClient("http://server-address:port")
+# Custom server address (if self-hosting)
+client = AiriAPIClient("http://your-server:port")
 ```
 
 ### Common Operations
@@ -244,14 +247,14 @@ except Exception as e:
 
 ### Environment Variables (Optional)
 ```bash
-export AIRI_API_URL="http://localhost:3017"
+export AIRI_API_URL="https://api.airionbags.xyz"
 export AIRI_API_TIMEOUT=30
 ```
 
 ### Custom Configuration
 ```python
 client = AiriAPIClient(
-    base_url="http://localhost:3017",
+    base_url="https://api.airionbags.xyz",
     timeout=30,
     retry_count=3
 )
@@ -312,4 +315,8 @@ Built for the Airi Token Creator Dashboard platform.
 
 ---
 
-**Note**: Remember to update the server address in the examples to match your deployment configuration.
+## API Base URL
+
+The official API is available at: **https://api.airionbags.xyz**
+
+All endpoints are publicly accessible without authentication.
